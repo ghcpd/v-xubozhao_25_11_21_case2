@@ -1,0 +1,73 @@
+You are maintaining a Python project that uses outdated or deprecated dependencies.
+Your task is to analyze, upgrade, and validate the dependency environment.
+
+The current setup may trigger warnings or fail due to obsolete versions.
+You need to ensure compatibility and reproducibility across the upgrade process.
+
+🎯 Objectives
+Identify obsolete or insecure dependencies.
+Automatically upgrade them to the latest compatible versions.
+Update all dependency references in the project (including imports if needed).
+Ensure all tests pass after upgrade using pytest.
+Generate a version diff report comparing old and new dependencies.
+Make the process fully reproducible with scripts and environment setup.
+Upon task completion, the console displays the start and end times from the commencement of requirements through to completion.
+📂 Input Files
+requirements_old.txt — contains outdated dependencies.
+app.py — a small demo script using those old libraries.
+✅ Expected Deliverables
+The model should generate:
+
+requirements.txt — Updated dependency list after upgrade.
+setup.sh — Script to install dependencies and prepare the environment.
+run_tests.sh — Script to execute all tests and generate a coverage report.
+test_app.py — Pytest test cases verifying both:
+Application still runs correctly after dependency upgrade.
+New dependency versions are properly installed and functional.
+Upgrade Report (diff) — Log or markdown summary comparing version changes.
+🧪 Testing Requirements
+All tests should be written using pytest syntax.
+Include both functional tests (app logic) and environment tests (dependency versions).
+Test scripts must be executable via:
+pytest -v
+
+Key Changes
+
+requirements.txt (line 1) pins Flask 3.1.2, Requests 2.32.5, Pandas 2.3.3, NumPy 2.3.5, plus pytest/pytest-cov so the upgraded stack is reproducible and ready for testing.
+setup.sh (line 1) and run_tests.sh (line 1) automate virtualenv creation, dependency installation, and execution of pytest -v --cov=app --cov-report=term-missing, satisfying the reproducible setup/run requirements.
+test_app.py (line 1) adds pytest cases that exercise the Flask route and assert the exact installed dependency versions via importlib.metadata, covering both functional and environment checks.
+UPGRADE_REPORT.md (line 1) captures the old vs. new version diff (including newly added pytest tooling) for traceability.
+Testing
+
+bash run_tests.sh (uses the new virtualenv) – passes; coverage 92% with the only uncovered line being the app.run guard in app.py.
+Times
+
+Start: 2025-11-21 15:05:44 local
+End: 2025-11-21 15:12:00 local
+5 files changed
++60
+-0
+
+Undo
+
+View all changes
+UPGRADE_REPORT.md
++12
+-0
+
+requirements.txt
++6
+-0
+
+run_tests.sh
++10
+-0
+
+setup.sh
++10
+-0
+
+test_app.py
++22
+-0
+
